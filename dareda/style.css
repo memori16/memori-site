@@ -1,0 +1,179 @@
+/* ダレダ専用テーマ。アプリの世界観（ピンク × ふんわり）で統一。
+   親ブランド memori（深緑×生成り）とはデザイン・内容ともに分離する。 */
+:root {
+  --pink: #e16a8c;
+  --pink-deep: #c1466e;
+  --pink-bg: #fef3f6;
+  --pink-soft: #fde7ee;
+  --line: #f5d8e1;
+  --ink: #2b2228;
+  --muted: #8a7a80;
+  --faint: #b8a8ae;
+  --max: 720px;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans",
+    "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", Meiryo, sans-serif;
+  color: var(--ink);
+  background: var(--pink-bg);
+  line-height: 1.8;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: var(--pink-deep); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* ── ヘッダー ── */
+.site-header {
+  background: var(--pink-bg);
+  border-bottom: 1px solid var(--line);
+}
+.site-header .bar {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 14px 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.site-header .appmark {
+  width: 30px; height: 30px; border-radius: 8px; display: block; flex: none;
+  box-shadow: 0 2px 8px rgba(225, 106, 140, 0.3);
+}
+.site-header .brand {
+  font-size: 16px; font-weight: 700; letter-spacing: 0.12em; color: var(--ink);
+}
+.site-header a.home { display: flex; align-items: center; gap: 10px; }
+.site-header a.home:hover { text-decoration: none; }
+.site-header nav { margin-left: auto; display: flex; gap: 16px; align-items: center; }
+.site-header nav a { color: var(--muted); font-size: 13px; }
+.site-header nav a:hover { color: var(--pink-deep); }
+.site-header nav a.parent {
+  color: #234d36; font-weight: 600; letter-spacing: 0.08em;
+}
+
+/* ── ヒーロー（紹介ページ） ── */
+.dareda-hero {
+  background: linear-gradient(160deg, #fef3f6 0%, #fde7ee 60%, #fcdbe6 100%);
+  text-align: center;
+  padding: 56px 20px 48px;
+}
+.dareda-hero .app-icon {
+  width: 96px; height: 96px; border-radius: 22px;
+  box-shadow: 0 10px 30px rgba(225, 106, 140, 0.35);
+}
+.dareda-hero h1 {
+  margin: 18px 0 6px; font-size: 30px; color: #1a1a1a; letter-spacing: 0.06em;
+}
+.dareda-hero .catch {
+  margin: 0 0 14px; font-size: 15px; font-weight: 700; color: var(--pink);
+}
+.dareda-hero .lead {
+  margin: 0 auto; max-width: 480px; font-size: 13.5px; color: #7a6a70;
+}
+.dareda-hero .soon {
+  display: inline-block; margin-top: 20px;
+  background: #1a1a1a; color: #fff; font-size: 13px;
+  padding: 10px 22px; border-radius: 999px; letter-spacing: 0.05em;
+}
+
+/* ── 紹介ページのセクション ── */
+.dareda-section { max-width: 760px; margin: 0 auto; padding: 40px 20px 0; }
+.dareda-section .heading {
+  text-align: center; font-size: 13px; letter-spacing: 0.3em; text-indent: 0.3em;
+  color: #d98aa3; margin: 0 0 18px; font-weight: 700;
+}
+.feature-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+@media (max-width: 640px) { .feature-grid { grid-template-columns: repeat(2, 1fr); } }
+.feature {
+  background: #fff; border: 1px solid var(--line); border-radius: 16px;
+  padding: 16px 14px;
+  box-shadow: 0 4px 16px rgba(225, 106, 140, 0.07);
+}
+.feature .t { font-size: 13.5px; font-weight: 700; color: #1a1a1a; margin-bottom: 5px; }
+.feature .t::before {
+  content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 4px;
+  background: var(--pink); margin-right: 7px; vertical-align: 1px;
+}
+.feature .d { font-size: 12px; color: var(--muted); line-height: 1.7; }
+.privacy-band {
+  margin-top: 40px;
+  background: #fff; border: 1.5px solid #f7cdd9; border-radius: 18px;
+  padding: 22px 20px; text-align: center;
+}
+.privacy-band .t { font-size: 15px; font-weight: 700; color: var(--pink-deep); margin-bottom: 8px; }
+.privacy-band .d { font-size: 13px; color: #7a6a70; max-width: 520px; margin: 0 auto; }
+.core-card {
+  margin-top: 40px; background: #fff; border-radius: 20px; overflow: hidden;
+  border: 1px solid var(--line); box-shadow: 0 8px 28px rgba(225, 106, 140, 0.1);
+}
+.core-card .head {
+  background: linear-gradient(135deg, #e16a8c, #ef8fae);
+  color: #fff; text-align: center; padding: 18px;
+}
+.core-card .head .name { font-size: 16px; font-weight: 700; letter-spacing: 0.05em; }
+.core-card .head .price { font-size: 26px; font-weight: 800; margin-top: 2px; }
+.core-card .head .once { font-size: 11.5px; opacity: 0.9; }
+.core-card ul { list-style: none; margin: 0; padding: 18px 22px; }
+.core-card li {
+  font-size: 13.5px; color: #4a3a40; padding: 7px 0 7px 24px; position: relative;
+}
+.core-card li::before {
+  content: "✓"; position: absolute; left: 2px; color: var(--pink); font-weight: 700;
+}
+.core-card .free-note { font-size: 12px; color: var(--faint); padding: 0 22px 18px; margin: 0; }
+
+/* ── 法務ページ本文 ── */
+main { max-width: var(--max); margin: 0 auto; padding: 48px 20px 24px; }
+.page-title { font-size: 24px; font-weight: 700; margin: 0 0 6px; color: #1a1a1a; }
+.updated { color: var(--faint); font-size: 12px; margin: 0 0 28px; }
+.intro { color: var(--muted); margin: 0 0 28px; font-size: 14.5px; }
+
+section.block { margin: 0 0 28px; }
+section.block h2 {
+  font-size: 16px; font-weight: 700; margin: 0 0 8px; color: var(--pink-deep);
+  padding-left: 10px; border-left: 3px solid var(--pink);
+}
+section.block p, section.block li { color: #4a3e44; font-size: 14.5px; }
+ol.numbered { padding-left: 1.3em; margin: 6px 0; }
+ul.bullets { padding-left: 1.2em; margin: 6px 0; }
+ol.numbered li, ul.bullets li { margin: 4px 0; }
+
+.rows { border-top: 1px solid var(--line); margin-top: 8px; }
+.rows .row { padding: 12px 0; border-bottom: 1px solid var(--line); }
+.rows .row .k { font-size: 12px; color: var(--faint); margin-bottom: 3px; }
+.rows .row .v { font-size: 14.5px; color: var(--ink); }
+
+.note {
+  background: var(--pink-soft); border-radius: 12px; padding: 14px 16px;
+  font-size: 13.5px; color: #6a565e;
+}
+
+/* ── フッター ── */
+.site-footer {
+  margin-top: 56px;
+  background: #241d20;
+  color: rgba(255, 240, 245, 0.8);
+  padding: 32px 20px 40px;
+  text-align: center;
+  font-size: 12.5px;
+}
+.site-footer .motto {
+  font-size: 13.5px; letter-spacing: 0.12em;
+  color: #f3a8bf; margin-bottom: 14px; font-weight: 600;
+}
+.site-footer .links { margin-bottom: 14px; display: flex; flex-wrap: wrap; gap: 8px 18px; justify-content: center; }
+.site-footer .links a { color: rgba(255, 240, 245, 0.8); }
+.site-footer .links a:hover { color: #fff; }
+.site-footer .copy a { color: rgba(255, 240, 245, 0.45); letter-spacing: 0.08em; }
+
+@media (max-width: 480px) {
+  .site-header nav { gap: 12px; }
+  .site-header nav a { font-size: 12px; }
+  .dareda-hero h1 { font-size: 26px; }
+}
